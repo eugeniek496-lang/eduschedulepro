@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduSchedule Pro - Cahier de Texte</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f0f2f5; }
+        .sidebar {
+            background-color: #0d6efd;
+            min-height: 100vh;
+            padding: 20px;
+            color: white;
+        }
+        .sidebar h2 { font-size: 18px; font-weight: bold; margin-bottom: 30px; }
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 5px;
+        }
+        .sidebar a:hover { background-color: rgba(255,255,255,0.2); }
+        .contenu { padding: 30px; }
+        .carte {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+        }
+        .statut-brouillon { background-color: #fff3cd; color: #856404; }
+        .statut-signe { background-color: #d1e7dd; color: #0f5132; }
+        .statut-cloture { background-color: #cfe2ff; color: #084298; }
+        #canvasSignature {
+            border: 2px dashed #0d6efd;
+            border-radius: 8px;
+            cursor: crosshair;
+            background: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+
+            <!-- Sidebar -->
+            <div class="col-md-2 sidebar">
+                <h2>📅 EduSchedule Pro</h2>
+                <a href="dashboard.html">🏠 Tableau de bord</a>
+                <a href="emploi_temps.html">📆 Emploi du temps</a>
+                <a href="cahier.html">📖 Cahier de texte</a>
+                <a href="vacation.html">💰 Vacations</a>
+                <a href="#" id="btnDeconnexion">🚪 Déconnexion</a>
+            </div>
+
+            <!-- Contenu principal -->
+            <div class="col-md-10 contenu">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h1 style="font-size:24px;">📖 Cahier de Texte</h1>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalCahier">
+                        + Nouvelle fiche
+                    </button>
+                </div>
+
+                <!-- Liste des fiches -->
+                <div class="carte">
+                    <h5 class="mb-3">Fiches récentes</h5>
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Date</th>
+                                <th>Matière</th>
+                                <th>Classe</th>
+                                <th>Enseignant</th>
+                                <th>Titre du cours</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>29/04/2026</td>
+                                <td>Développement Web</td>
+                                <td>ITRST</td>
+                                <td>BERE Cédric</td>
+                                <td>Introduction à React</td>
+                                <td><span class="badge statut-cloture">Clôturé</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary">👁 Voir</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>28/04/2026</td>
+                                <td>Base de Données</td>
+                                <td>ITRST</td>
+                                <td>TRAORE Aminata</td>
+                                <td>Jointures SQL</td>
+                                <td><span class="badge statut-signe">Signé délégué</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary">👁 Voir</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>27/04/2026</td>
+                                <td>Réseaux</td>
+                                <td>ITRST</td>
+                                <td>OUEDRAOGO Moussa</td>
+                                <td>Protocole TCP/IP</td>
+                                <td><span class="badge statut-brouillon">Brouillon</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary">✏️ Remplir</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Nouvelle fiche -->
+    <div class="modal fade" id="modalCahier" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">📖 Nouvelle fiche de cahier de texte</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Matière</label>
+                            <input type="text" class="form-control" value="Développement Web" readonly>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Classe</label>
+                            <input type="text" class="form-control" value="ITRST" readonly>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Enseignant</label>
+                            <input type="text" class="form-control" value="BERE Cédric" readonly>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Date</label>
+                            <input type="text" class="form-control" id="dateAujourdhui" readonly>
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label">Titre du cours</label>
+                            <input type="text" class="form-control" placeholder="Ex: Introduction à React">
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label">Points vus dans le cours</label>
+                            <textarea class="form-control" rows="4" 
+                                placeholder="Décrivez les notions, concepts et exercices traités..."></textarea>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Niveau d'avancement</label>
+                            <input type="text" class="form-control" placeholder="Ex: Chapitre 2 / 5">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Travaux demandés</label>
+                            <input type="text" class="form-control" placeholder="Ex: Exercice page 45">
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label">Observations</label>
+                            <textarea class="form-control" rows="2" 
+                                placeholder="Incidents, retards, absences..."></textarea>
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label">✍️ Signature du délégué</label>
+                            <canvas id="canvasSignature" width="400" height="150"></canvas>
+                            <br>
+                            <button class="btn btn-sm btn-outline-danger mt-2" id="btnEffacer">
+                                🗑 Effacer signature
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-warning">💾 Sauvegarder brouillon</button>
+                    <button type="button" class="btn btn-success">✅ Signer et soumettre</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Vérifier connexion
+        const utilisateur = JSON.parse(localStorage.getItem('utilisateur'));
+        if (!utilisateur) { window.location.href = 'login.html'; }
+
+        // Date du jour
+        const today = new Date();
+        document.getElementById('dateAujourdhui').value = today.toLocaleDateString('fr-FR');
+
+        // Déconnexion
+        document.getElementById('btnDeconnexion').addEventListener('click', function() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('utilisateur');
+            window.location.href = 'login.html';
+        });
+
+        // Signature numérique
+        const canvas = document.getElementById('canvasSignature');
+        const ctx = canvas.getContext('2d');
+        let dessin = false;
+
+        canvas.addEventListener('mousedown', () => dessin = true);
+        canvas.addEventListener('mouseup', () => { dessin = false; ctx.beginPath(); });
+        canvas.addEventListener('mousemove', (e) => {
+            if (!dessin) return;
+            const rect = canvas.getBoundingClientRect();
+            ctx.lineWidth = 2;
+            ctx.lineCap = 'round';
+            ctx.strokeStyle = '#0d6efd';
+            ctx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
+        });
+
+        document.getElementById('btnEffacer').addEventListener('click', function() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduSchedule Pro - Tableau de Bord</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f0f2f5; }
+        .sidebar {
+            background-color: #0d6efd;
+            min-height: 100vh;
+            padding: 20px;
+            color: white;
+        }
+        .sidebar h2 {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 5px;
+        }
+        .sidebar a:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+        .contenu {
+            padding: 30px;
+        }
+        .carte-stat {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+        }
+        .carte-stat h3 {
+            font-size: 14px;
+            color: #6c757d;
+        }
+        .carte-stat p {
+            font-size: 32px;
+            font-weight: bold;
+            color: #0d6efd;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+
+            <!-- Sidebar -->
+            <div class="col-md-2 sidebar">
+                <h2>📅 EduSchedule Pro</h2>
+                <a href="dashboard.html">🏠 Tableau de bord</a>
+                <a href="emploi_temps.html">📆 Emploi du temps</a>
+                <a href="cahier.html">📖 Cahier de texte</a>
+                <a href="vacation.html">💰 Vacations</a>
+                <a href="#" id="btnDeconnexion">🚪 Déconnexion</a>
+            </div>
+
+            <!-- Contenu principal -->
+            <div class="col-md-10 contenu">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h1 style="font-size:24px;">Tableau de Bord</h1>
+                    <span class="badge bg-primary" id="roleUtilisateur"></span>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="carte-stat">
+                            <h3>Classes</h3>
+                            <p id="statClasses">...</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="carte-stat">
+                            <h3>Enseignants</h3>
+                            <p id="statEnseignants">...</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="carte-stat">
+                            <h3>Matières</h3>
+                            <p id="statMatieres">...</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="carte-stat">
+                            <h3>Séances aujourd'hui</h3>
+                            <p id="statSeances">...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="carte-stat mt-3">
+                    <h3>Bienvenue sur EduSchedule Pro</h3>
+                    <p style="font-size:16px; color:#333;" id="messageAccueil"></p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    const utilisateur = JSON.parse(localStorage.getItem('utilisateur'));
+    const token = localStorage.getItem('token');
+
+    if (!utilisateur) { window.location.href = 'login.html'; }
+
+    document.getElementById('roleUtilisateur').textContent = utilisateur.role.toUpperCase();
+    document.getElementById('messageAccueil').textContent = 
+        'Connecté en tant que : ' + utilisateur.email;
+
+    // Charger les vraies statistiques
+    async function chargerStats() {
+        try {
+            const reponse = await fetch(
+                'http://localhost/eduschedulepro/backend/api/dashboard.php', {
+                headers: { 'Authorization': 'Bearer ' + token }
+            });
+            const data = await reponse.json();
+
+            if (data.succes) {
+                document.getElementById('statClasses').textContent = data.donnees.nb_classes;
+                document.getElementById('statEnseignants').textContent = data.donnees.nb_enseignants;
+                document.getElementById('statMatieres').textContent = data.donnees.nb_matieres;
+                document.getElementById('statSeances').textContent = data.donnees.nb_seances_aujourdhui;
+            }
+        } catch (erreur) {
+            console.error('Erreur chargement stats:', erreur);
+        }
+    }
+
+    chargerStats();
+
+    document.getElementById('btnDeconnexion').addEventListener('click', function() {
+        localStorage.removeItem('token');
+        localStorage.removeItem('utilisateur');
+        window.location.href = 'login.html';
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduSchedule Pro - Connexion</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .carte-connexion {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .logo h1 {
+            color: #0d6efd;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .logo p {
+            color: #6c757d;
+            font-size: 14px;
+        }
+        .btn-connexion {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+        }
+        .alerte {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="carte-connexion">
+        <div class="logo">
+            <h1>📅 EduSchedule Pro</h1>
+            <p>Système de Gestion Pédagogique</p>
+            <small class="text-muted">ISGE — Année 2025-2026</small>
+        </div>
+
+        <div class="alert alert-danger alerte" id="messageErreur"></div>
+        <div class="alert alert-success alerte" id="messageSucces"></div>
+
+        <form id="formulaireConnexion">
+            <div class="mb-3">
+                <label class="form-label">Adresse Email</label>
+                <input 
+                    type="email" 
+                    class="form-control" 
+                    id="email" 
+                    placeholder="votre@email.com"
+                    required
+                >
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Mot de passe</label>
+                <input 
+                    type="password" 
+                    class="form-control" 
+                    id="motDePasse" 
+                    placeholder="••••••••"
+                    required
+                >
+            </div>
+            <button type="submit" class="btn btn-primary btn-connexion">
+                Se connecter
+            </button>
+        </form>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById('formulaireConnexion').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const email = document.getElementById('email').value;
+            const motDePasse = document.getElementById('motDePasse').value;
+
+            try {
+                const reponse = await fetch('http://localhost/eduschedulepro/backend/api/auth.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password: motDePasse })
+                });
+
+                const data = await reponse.json();
+
+                if (data.succes) {
+                    localStorage.setItem('token', data.token);
+                    localStorage.setItem('utilisateur', JSON.stringify(data.utilisateur));
+                    
+                    document.getElementById('messageSucces').style.display = 'block';
+                    document.getElementById('messageSucces').textContent = '✅ Connexion réussie ! Redirection...';
+                    
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 1500);
+                } else {
+                    document.getElementById('messageErreur').style.display = 'block';
+                    document.getElementById('messageErreur').textContent = data.erreur;
+                }
+            } catch (erreur) {
+                document.getElementById('messageErreur').style.display = 'block';
+                document.getElementById('messageErreur').textContent = 'Erreur de connexion au serveur';
+            }
+        });
+    </script>
+</body>
+</html>

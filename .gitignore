@@ -1,0 +1,6 @@
+node_modules/
+vendor/
+composer-setup.php
+composer.phar
+.env
+*.log
